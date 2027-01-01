@@ -109,20 +109,21 @@
           # config,
           # pkgs,
           inputs,
-          pkgs-unstable,
+          # pkgs-unstable,
           ...
         }: {
           nixpkgs.overlays = [
             (import ./overlays/mc)
             inputs.fenix.overlays.default
 
-            # cloud-hypervisor in nixpkgs 26.05 (53.1) is marked
-            # insecure: GHSA-v7p5-939x-236r, fixed upstream in 54.2.
-            # The libvirtd module hardcodes it in the virtchd service
-            # path, so take the fixed version from nixpkgs-unstable.
-            (final: prev: {
-              cloud-hypervisor = pkgs-unstable.cloud-hypervisor;
-            })
+            # # cloud-hypervisor in nixpkgs 26.05 (53.1) is marked
+            # # insecure: GHSA-v7p5-939x-236r, fixed upstream in 54.2.
+            # # The libvirtd module hardcodes it in the virtchd service
+            # # path, so take the fixed version from nixpkgs-unstable.
+            # (final: prev: {
+            #   cloud-hypervisor = pkgs-unstable.cloud-hypervisor;
+            # })
+
             # inputs.rust-overlay.overlays.default
 
             # (final: prev: {
